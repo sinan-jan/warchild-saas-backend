@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+</head>
+<body>
+
+<h2>Applications</h2>
+
+<button onclick="loadData()">Refresh</button>
+
+<table border="1" width="100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Program</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="table"></tbody>
+</table>
+
+<script>
+async function loadData() {
+    const res = await fetch("http://localhost:5000/api/admin/applications");
+    const data = await res.json();
+
+    let rows = "";
+
+    data.forEach(item => {
+        rows += `
+        <tr>
+            <td>${item.id}</td>
+            <td>${item.full_name}</td>
+            <td>${item.email}</td>
+            <td>${item.program}</td>
+            <td>${item.status}</td>
+            <td>
+                <button onclick="updateStatus(${item.id}, 'approved')">Approve</button>
+                <button onclick="updateStatus(${item.id}, 'rejected')">Reject</button>
+                <button onclick="deleteApp(${item.id})">Delete</button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("table").innerHTML = rows;
+}
+
+async function updateStatus(id, status) {
+    await fetch(`http://localhost:5000/api/admin/applications/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status })
+    });
+
+    loadData();
+}
+
+async function deleteApp(id) {
+    await fetch(`http://localhost:5000/api/admin/applications/${id}`, {
+        method: "DELETE"
+    });
+
+    loadData();
+}
+
+loadData();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>War Child Canada - Apply</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            width: 400px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #22c55e;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .msg {
+            text-align: center;
+            margin-top: 10px;
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Apply for Course</h2>
+
+    <input id="full_name" placeholder="Full Name">
+    <input id="email" placeholder="Email">
+    <input id="phone" placeholder="Phone">
+    <input id="age" type="number" placeholder="Age">
+    <input id="program" placeholder="Program">
+    <textarea id="message" placeholder="Message"></textarea>
+
+    <button onclick="submitForm()">Submit</button>
+
+    <div class="msg" id="msg"></div>
+</div>
+
+<script>
+async function submitForm() {
+    const data = {
+        full_name: document.getElementById("full_name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        age: document.getElementById("age").value,
+        program: document.getElementById("program").value,
+        message: document.getElementById("message").value,
+    };
+
+    const res = await fetch("http://localhost:5000/api/apply", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+
+    document.getElementById("msg").innerText = result.message;
+}
+</script>
+
+</body>
+</html>
